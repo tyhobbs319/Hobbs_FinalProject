@@ -1,3 +1,12 @@
+/**
+ * Class: FlightMission
+ * Description:
+ * Represents a completed Helicopter Emergency Medical Services
+ * (HEMS) flight mission. Stores mission details including the
+ * mission ID, date, mission type, aircraft, crew members, pilot,
+ * origin, and destination.
+ *
+ */
 package hems;
 
 public class FlightMission {
