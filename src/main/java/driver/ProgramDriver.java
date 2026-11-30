@@ -2,6 +2,7 @@ package driver;
 
 import hems.FlightMission;
 import hems.PostFlightIssue;
+import hems.HEMSTracker;
 
 public class ProgramDriver {
     public static void main(String[] args) {
@@ -37,6 +38,26 @@ public class ProgramDriver {
         // Display the test issue
         System.out.println();
         System.out.println(issue1.getIssueDetails());
+
+
+        // Create the HEMS tracker
+        HEMSTracker tracker = new HEMSTracker();
+
+        // Add the mission and issue to the tracker
+        tracker.addMission(mission1);
+        tracker.addIssue(issue1);
+
+        // Testing Display all recorded missions
+        System.out.println("Testing All Flight Missions");
+        tracker.displayAllMissions();
+
+        // Testing Display all recorded issues
+        System.out.println("Testing All Issues");
+        tracker.displayAllIssues();
+
+
+
+
 
 
     }//End Mainm
