@@ -1,4 +1,5 @@
 /**
+ * Author: Ty Hobbs
  * Class: FlightMission
  * Description:
  * Represents a completed Helicopter Emergency Medical Services

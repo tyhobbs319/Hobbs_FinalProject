@@ -1,10 +1,17 @@
 
 /**
- * Class: HEMSTracker
+ * Author: Ty Hobbs
+ * Class: ProgramDriver
  * Description:
- * Manages completed HEMS flight missions and their associated
- * post-flight issues. Uses ArrayLists to store multiple flight
- * missions and issues.
+ * Serves as the main entry point for the HEMS Post-Flight
+ * Issue Tracking System. Handles user input, menu navigation,
+ * and interactions with the HEMSTracker class.
+ *
+ * Questions for Peer Review:
+ * 1. Is separating the Flight Crew and Admin menus an
+ *    effective approach?
+ * 2. Are there any suggestions for improving my menu
+ *    navigation or user input handling?
  */
 
 package hems;
