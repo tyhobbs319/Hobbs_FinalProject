@@ -3,3 +3,23 @@ Ty Hobbs, Java, Fall 2026
 11/16/2026 Entry:
 1. Submitted project proposal
 2. Created Driver Class and Github connection
+
+12/7/2026
+I have overlooked doing journal entries so this will be one entry up to this point and I will
+focus on getting them entered on a more regular basis. I initially focused on developing the
+FlightMission and PostFlightIssue classes, including their instance variables, constructors,
+getters, setters, and methods for displaying information. I then created the HEMSTracker class,
+which utilizes ArrayLists to store multiple flight missions and their associated post-flight
+issues. I used hardcoded testing data to verify that objects could be created, stored, and displayed
+correctly.
+
+As the project progressed, I decided to separate the application into two user roles: Flight Crew and Admin.
+The Flight Crew will primarily be responsible for recording completed missions and reporting post-flight issues,
+while administrators will be responsible for reviewing records, managing reported issues, and tracking their
+resolution.
+
+I have since developed the initial main menu, Flight Crew menu, Admin menu, basic administrator authentication.
+I am aware that authentication would not meet actual business requirments but are outside the scope of this course.
+
+My next steps are to complete the menu navigation, connect the menu options to eacg of their methods, and
+replace the hardcoded test data with actual user input
