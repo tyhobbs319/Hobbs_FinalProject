@@ -18,35 +18,42 @@ public class ProgramDriver {
     //Scanner for user input
     private static Scanner input = new Scanner(System.in);
 
+    private static HEMSTracker tracker = new HEMSTracker();
+
     public static void main(String[] args) {
 
         // Start Program
         int role = displayMenu();
         System.out.println(role);
 
+        //3 will look for a selection to exit the program
+        while (role != 3) {
         //Validate Bad Input
         while (role < 1 || role > 3) {
             System.out.println("Invalid selection. Please try again.");
             role = displayMenu();
         }
-        if(role == 1) {
+        if (role == 1) {
             System.out.println("You are Flight Crew");
             displayFlightCrewMenu();
-        }else if(role == 2) {
+        } else if (role == 2) {
             System.out.println("You are Admin");
             //To Do: Create method for Admin Display with PW Protection
             displayAdminMenu();
         } else if (role == 3) {
-        System.out.println("Exiting HEMS Tracking System.");
-        return;
+            System.out.println("Exiting HEMS Tracking System.");
+            return;
 
-    } else {
-        System.out.println("Invalid selection.");
-        role = displayMenu();
-    }
+        } else {
+            System.out.println("Invalid selection.");
+            role = displayMenu();
+        }
+    }//emd while loop
+
+    displayExitMenu();
 
 
-        System.out.println("\n\n\nTesting");
+        //System.out.println("\n\n\nTesting");
         // Create a test flight mission
         FlightMission mission1 = new FlightMission(
                 "HEMS-001",
@@ -61,7 +68,7 @@ public class ProgramDriver {
         );
 
         // Display the test mission
-        System.out.println(mission1.getMissionInfo());
+        //System.out.println(mission1.getMissionInfo());
 
 
         // Test post-flight issue
@@ -88,8 +95,8 @@ public class ProgramDriver {
         );
 
         // Display the test issue
-        System.out.println();
-        System.out.println(issue1.getIssueDetails());
+//        System.out.println();
+//        System.out.println(issue1.getIssueDetails());
 
 
         // Create the HEMS tracker
@@ -100,14 +107,18 @@ public class ProgramDriver {
         tracker.addIssue(issue1);
 
         // Testing Display all recorded missions
-        System.out.println("Testing All Flight Missions");
-        tracker.displayAllMissions();
+        //System.out.println("Testing All Flight Missions");
+        //tracker.displayAllMissions();
 
         // Testing Display all recorded issues
-        System.out.println("Testing All Issues");
-        tracker.displayAllIssues();
+        //System.out.println("Testing All Issues");
+        //tracker.displayAllIssues();
 
     }//End Mainm
+
+    private static void displayExitMenu() {
+        System.out.println("Thank you for using Flight Tracker");
+    }
 
     public static int displayMenu() {
         System.out.println("========== HEMS TRACKING SYSTEM ==========");
@@ -116,7 +127,7 @@ public class ProgramDriver {
         System.out.println("2. Admin");
         System.out.println("3. Exit");
         System.out.print("Enter your choice: ");
-        Scanner input = new Scanner(System.in);
+        //Scanner input = new Scanner(System.in);
         int choice;
         choice = input.nextInt();
         return choice;
@@ -126,7 +137,7 @@ public class ProgramDriver {
         System.out.println("Flight Crew Menu");
         System.out.println("FLIGHT CREW MENU");
         System.out.println("Please choose one of the following options:");
-        System.out.println("1. Flight Crew Opt 1");
+        System.out.println("1. Record Completed Flight Mission");
         System.out.println("2. Flight Crew Opt 2");
         System.out.println("3. Flight Crew Opt 3");
         System.out.println("4. Flight Crew Opt 4");
@@ -141,6 +152,11 @@ public class ProgramDriver {
             System.out.println("Invalid selection. Please try again.");
             System.out.print("Enter your choice: ");
             choice = input.nextInt();
+        }
+
+        //1 = Record Flight Mission
+        if (choice == 1) {
+            recordFlightMission();
         }
     }//End displayFlightCrewMenu()
 
@@ -185,5 +201,56 @@ public class ProgramDriver {
             System.out.println("Access denied.");
         }
     }//End displayAdminMenu()
+
+    public static void recordFlightMission(){
+        System.out.println("Enter Flight Info");
+
+        input.nextLine();
+
+        System.out.print("Flight Number: ");
+        String missionID = input.nextLine();
+
+        System.out.print("Enter Mission Date (MM/DD/YYYY): ");
+        String date = input.nextLine();
+
+        System.out.print("Enter Mission Type (Scene or Transfer): ");
+        String missionType = input.nextLine();
+
+        System.out.print("Enter Aircraft: ");
+        String aircraft = input.nextLine();
+
+        System.out.print("Enter First Crew Member: ");
+        String crew1 = input.nextLine();
+
+        System.out.print("Enter Second Crew Member: ");
+        String crew2 = input.nextLine();
+
+        System.out.print("Enter Pilot: ");
+        String pilot = input.nextLine();
+
+        System.out.print("Enter Mission Origin: ");
+        String origin = input.nextLine();
+
+        System.out.print("Enter Mission Destination: ");
+        String destination = input.nextLine();
+
+        // Create the flight mission
+        FlightMission mission = new FlightMission(
+                missionID,
+                date,
+                missionType,
+                aircraft,
+                crew1,
+                crew2,
+                pilot,
+                origin,
+                destination
+        );
+
+        tracker.addMission(mission);
+
+        System.out.println("Flight Mission record successful.");
+
+    }//End recordFlightMission
 
 }
