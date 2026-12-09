@@ -134,11 +134,10 @@ public class ProgramDriver {
     }//End displayMenu()
 
     public static void displayFlightCrewMenu(){
-        System.out.println("Flight Crew Menu");
         System.out.println("FLIGHT CREW MENU");
         System.out.println("Please choose one of the following options:");
         System.out.println("1. Record Completed Flight Mission");
-        System.out.println("2. Flight Crew Opt 2");
+        System.out.println("2. Report Post-Flight Issue");
         System.out.println("3. Flight Crew Opt 3");
         System.out.println("4. Flight Crew Opt 4");
         System.out.println("5. Return to Main Menu");
@@ -157,6 +156,9 @@ public class ProgramDriver {
         //1 = Record Flight Mission
         if (choice == 1) {
             recordFlightMission();
+        }else if (choice == 2) {
+            //2 = Report Post-Flight Issue
+            reportPostFlightIssue();
         }
     }//End displayFlightCrewMenu()
 
@@ -252,5 +254,48 @@ public class ProgramDriver {
         System.out.println("Flight Mission record successful.");
 
     }//End recordFlightMission
+
+    public static void reportPostFlightIssue(){
+        System.out.println("Enter Flight Issue");
+
+        input.nextLine();
+
+        System.out.print("Enter Issue ID: ");
+        String issueID = input.nextLine();
+
+        System.out.print("Enter Associated Flight Number: ");
+        String missionID = input.nextLine();
+
+        System.out.print("Enter Issue Category: ");
+        String category = input.nextLine();
+
+        System.out.print("Enter Issue Description: ");
+        String description = input.nextLine();
+
+        System.out.print("Enter Priority: ");
+        String priority = input.nextLine();
+
+        //Defaulted for New Issue Can be updated by Admin
+        String  status = "Open";
+        String  assignedTo = "None One";
+        String followUpNotes = "";
+
+        //Create a new Post Flight Option
+        PostFlightIssue issue = new PostFlightIssue(
+                issueID,
+                missionID,
+                category,
+                description,
+                priority,
+                status,
+                assignedTo,
+                followUpNotes
+        );
+
+        tracker.addIssue(issue);
+
+        System.out.println("Post-flight issue successful");
+
+    }//End reportPostFlightIssue
 
 }
