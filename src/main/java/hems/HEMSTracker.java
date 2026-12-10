@@ -67,5 +67,15 @@ public class HEMSTracker {
         }
     }
 
+    //Find Flight
+    public FlightMission findMissionByID(String missionID) {
+        for (int i = 0; i < missions.size(); i++) {
+            if (missions.get(i).getMissionID().equalsIgnoreCase(missionID)) {
+                return missions.get(i);
+            }
+        }
+        return null;
+    }
+
 
 }

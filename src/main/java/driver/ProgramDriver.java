@@ -138,7 +138,7 @@ public class ProgramDriver {
         System.out.println("Please choose one of the following options:");
         System.out.println("1. Record Completed Flight Mission");
         System.out.println("2. Report Post-Flight Issue");
-        System.out.println("3. Flight Crew Opt 3");
+        System.out.println("3. Search Flight Missions");
         System.out.println("4. Flight Crew Opt 4");
         System.out.println("5. Return to Main Menu");
         System.out.println("======================================");
@@ -159,6 +159,9 @@ public class ProgramDriver {
         }else if (choice == 2) {
             //2 = Report Post-Flight Issue
             reportPostFlightIssue();
+        }else if (choice == 3) {
+            //3 = Search Flight
+            searchFlightMission();
         }
     }//End displayFlightCrewMenu()
 
@@ -297,5 +300,24 @@ public class ProgramDriver {
         System.out.println("Post-flight issue successful");
 
     }//End reportPostFlightIssue
+
+    public static void searchFlightMission(){
+        System.out.println("Search Flight Mission");
+
+        input.nextLine();
+        System.out.print("Enter Flight Number: ");
+        String missionID = input.nextLine();
+
+        //Search
+        FlightMission mission = tracker.findMissionByID(missionID);
+
+        if (mission != null) {
+            System.out.println("Flight Mission record successful.");
+            System.out.println(mission.getMissionInfo());
+        }else{
+            System.out.println("Record not found.");
+        }
+    }//end searchFlightMission
+
 
 }
