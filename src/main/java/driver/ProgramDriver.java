@@ -24,12 +24,11 @@ public class ProgramDriver {
         //Load Test Data
         testData();
         // Start Program
-        int role = displayMenu();
-        System.out.println(role);
+        int role;
+        //System.out.println(role);
+    do {
+        role = displayMenu();
 
-        //3 will look for a selection to exit the program
-        while (role != 3) {
-        //Validate Bad Input
         while (role < 1 || role > 3) {
             System.out.println("Invalid selection. Please try again.");
             role = displayMenu();
@@ -41,17 +40,13 @@ public class ProgramDriver {
             System.out.println("You are Admin");
             //To Do: Create method for Admin Display with PW Protection
             displayAdminMenu();
-        } else if (role == 3) {
-            System.out.println("Exiting HEMS Tracking System.");
-            return;
-
-        } else {
-            System.out.println("Invalid selection.");
-            role = displayMenu();
         }
-    }//emd while loop
+    }while (role != 3);
+        displayExitMenu();
+        input.close();
+    }
 
-    displayExitMenu();
+
 
 
         //System.out.println("\n\n\nTesting");
@@ -85,7 +80,7 @@ public class ProgramDriver {
         //System.out.println("Testing All Issues");
         //tracker.displayAllIssues();
 
-    }//End Mainm
+    //End Mainm
 
     private static void displayExitMenu() {
         System.out.println("Thank you for using Flight Tracker");
@@ -105,35 +100,46 @@ public class ProgramDriver {
     }//End displayMenu()
 
     public static void displayFlightCrewMenu(){
-        System.out.println("FLIGHT CREW MENU");
-        System.out.println("Please choose one of the following options:");
-        System.out.println("1. Record Completed Flight Mission");
-        System.out.println("2. Report Post-Flight Issue");
-        System.out.println("3. Search Flight Missions");
-        System.out.println("4. Flight Crew Opt 4");
-        System.out.println("5. Return to Main Menu");
-        System.out.println("======================================");
-        System.out.print("Enter your choice: ");
-
-        int choice = input.nextInt();
-
-        // Validate user selection
-        while (choice < 1 || choice > 5) {
-            System.out.println("Invalid selection. Please try again.");
+        int choice;
+        do {
+            System.out.println("FLIGHT CREW MENU");
+            System.out.println("Please choose one of the following options:");
+            System.out.println("1. Record Completed Flight Mission");
+            System.out.println("2. Report Post-Flight Issue");
+            System.out.println("3. Search Flight Missions");
+            System.out.println("4. View Post-Flight Issues");
+            System.out.println("5. Return to Main Menu");
+            System.out.println("======================================");
             System.out.print("Enter your choice: ");
-            choice = input.nextInt();
-        }
 
-        //1 = Record Flight Mission
-        if (choice == 1) {
-            recordFlightMission();
-        }else if (choice == 2) {
-            //2 = Report Post-Flight Issue
-            reportPostFlightIssue();
-        }else if (choice == 3) {
-            //3 = Search Flight
-            searchFlightMission();
-        }
+            choice = input.nextInt();
+
+            // Validate user selection
+            while (choice < 1 || choice > 5) {
+                System.out.println("Invalid selection. Please try again.");
+                System.out.print("Enter your choice: ");
+                choice = input.nextInt();
+            }
+
+            //1 = Record Flight Mission
+            if (choice == 1) {
+                recordFlightMission();
+            } else if (choice == 2) {
+                //2 = Report Post-Flight Issue
+                reportPostFlightIssue();
+            } else if (choice == 3) {
+                //3 = Search Flight
+                searchFlightMission();
+            } else if (choice == 4) {
+                //4 View Post Flight Issues
+                tracker.displayAllIssues();
+                input.nextLine();
+
+                System.out.println("Press Enter to Continue To Return to the Menu");
+                input.nextLine();
+
+            }
+        } while (choice != 5);
     }//End displayFlightCrewMenu()
 
     public static void displayAdminMenu() {
