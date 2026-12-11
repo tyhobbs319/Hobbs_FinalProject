@@ -124,12 +124,19 @@ public class ProgramDriver {
             //1 = Record Flight Mission
             if (choice == 1) {
                 recordFlightMission();
+                System.out.println("Press Enter to Continue To Return to the Menu");
+                input.nextLine();
             } else if (choice == 2) {
                 //2 = Report Post-Flight Issue
                 reportPostFlightIssue();
+                System.out.println("Press Enter to Continue To Return to the Menu");
+                input.nextLine();
             } else if (choice == 3) {
                 //3 = Search Flight
                 searchFlightMission();
+                System.out.println("Press Enter to Continue To Return to the Menu");
+                input.nextLine();
+
             } else if (choice == 4) {
                 //4 View Post Flight Issues
                 tracker.displayAllIssues();
@@ -154,10 +161,11 @@ public class ProgramDriver {
         //I know this poor practice but limited due to no database.
         if (userName.equals("admin") && password.equals("admin")) {
             System.out.println("Login successful.");
-
+        int choice;
+        do {
             System.out.println("ADMIN MENU ");
             System.out.println("Please choose one of the following options:");
-            System.out.println("1.Admin Opt 1");
+            System.out.println("1. Display All Flight Missions");
             System.out.println("2. Admin Opt 2");
             System.out.println("3.Admin Opt 1");
             System.out.println("4. Admin Opt 4");
@@ -167,7 +175,7 @@ public class ProgramDriver {
             System.out.println("================================");
             System.out.print("Enter your choice: ");
 
-            int choice = input.nextInt();
+            choice = input.nextInt();
 
             // Validate user selection
             while (choice < 1 || choice > 7) {
@@ -176,8 +184,15 @@ public class ProgramDriver {
                 choice = input.nextInt();
             }
 
-            // To Do: Do selection methods
+            //1 Display All Flighs
+            if (choice == 1) {
+                tracker.displayAllIssues();
 
+                input.nextLine();
+                System.out.println("Press Enter to Continue");
+                input.nextLine();
+            }
+        }while (choice != 7);
         } else {
             System.out.println("Invalid username or password.");
             System.out.println("Access denied.");
