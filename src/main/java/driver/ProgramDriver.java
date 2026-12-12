@@ -166,9 +166,9 @@ public class ProgramDriver {
             System.out.println("ADMIN MENU ");
             System.out.println("Please choose one of the following options:");
             System.out.println("1. Display All Flight Missions");
-            System.out.println("2. Admin Opt 2");
-            System.out.println("3.Admin Opt 1");
-            System.out.println("4. Admin Opt 4");
+            System.out.println("2. Search Flight Missions");
+            System.out.println("3. Display All Post-Flight Issues");
+            System.out.println("4. Display Open Issues");
             System.out.println("5. Admin Opt 5");
             System.out.println("6. Admin Opt 6");
             System.out.println("7. Return to Main Menu");
@@ -190,6 +190,23 @@ public class ProgramDriver {
 
                 input.nextLine();
                 System.out.println("Press Enter to Continue");
+                input.nextLine();
+            }else if (choice == 2) {
+                //2 = Search Flight Missions
+                searchFlightMission();
+                System.out.println("Press Enter to Continue");
+                input.nextLine();
+            } else if (choice == 3) {
+                //3 = Display Flight Issues2
+                tracker.displayAllIssues();
+                System.out.print("Press Enter to continue...");
+                input.nextLine();
+            }
+            else if (choice == 4) {
+                //4 Display Open Issues
+                tracker.displayOpenIssues();
+                input.nextLine();
+                System.out.println("Press Enter to continue...");
                 input.nextLine();
             }
         }while (choice != 7);
@@ -310,6 +327,7 @@ public class ProgramDriver {
             System.out.println("Record not found.");
         }
     }//end searchFlightMission
+
 
     //Test Data so I don't have to keep entering it for testing
     public static void testData(){

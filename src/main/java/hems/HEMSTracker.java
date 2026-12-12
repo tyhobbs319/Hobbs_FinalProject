@@ -52,7 +52,7 @@ public class HEMSTracker {
                 System.out.println();
             }
         }
-    }
+    }// end displayAllMissions
 
     // Displays all recorded post-flight issues
     public void displayAllIssues() {
@@ -65,7 +65,7 @@ public class HEMSTracker {
                 System.out.println();
             }
         }
-    }
+    }/// end displayAllIssues
 
     //Find Flight
     public FlightMission findMissionByID(String missionID) {
@@ -75,7 +75,27 @@ public class HEMSTracker {
             }
         }
         return null;
-    }
+    }//end findMissionByID
+
+    public  void displayOpenIssues(){
+        boolean found = false;
+
+        for (int i = 0; i < issues.size(); i++) {
+
+            if (issues.get(i).getStatus().equalsIgnoreCase("Open")) {
+
+                System.out.println(issues.get(i).getIssueDetails());
+                System.out.println();
+
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No open post-flight issues found.");
+        }
+
+    }//End displayOpenIssues()
 
 
 }
