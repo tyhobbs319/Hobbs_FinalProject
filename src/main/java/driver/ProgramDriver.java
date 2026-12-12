@@ -200,6 +200,7 @@ public class ProgramDriver {
             } else if (choice == 3) {
                 //3 = Display Flight Issues2
                 tracker.displayAllIssues();
+                input.nextLine();
                 System.out.print("Press Enter to continue...");
                 input.nextLine();
             }
@@ -347,6 +348,30 @@ public class ProgramDriver {
         if (issue != null) {
             System.out.println("Issue found.");
             System.out.println(issue.getIssueDetails());
+            System.out.println("Status Update Menu");
+            System.out.println("Select New Issue Status:");
+            System.out.println("1. Open");
+            System.out.println("2. In Progress");
+            System.out.println("3. Resolved");
+            System.out.print("Enter your choice: ");
+            int statusChoice = input.nextInt();
+
+        while (statusChoice < 1 || statusChoice > 3) {
+            System.out.println("Invalid selection. Please try again.");
+            System.out.print("Enter your choice: ");
+            statusChoice = input.nextInt();
+        }
+            //Set the new status
+            if (statusChoice == 1) {
+                issue.setStatus("Open");
+            }else if (statusChoice == 2) {
+                issue.setStatus("In Progress");
+            }else if (statusChoice == 3) {
+                issue.setStatus("Resolved");
+            }
+            input.nextLine();
+            System.out.println("Status for " + issueID + " Updated to "
+                    + issue.getStatus() + " Successfully!");
         } else {
             System.out.println("Issue not found.");
         }
