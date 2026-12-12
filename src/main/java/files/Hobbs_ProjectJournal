@@ -22,12 +22,12 @@ I have since developed the initial main menu, Flight Crew menu, Admin menu, basi
 I am aware that authentication would not meet actual business requirments but are outside the scope of this course.
 
 My next steps are to complete the menu navigation, connect the menu options to eacg of their methods, and
-replace the hardcoded test data with actual user input
+replace the hardcoded data data with actual user input
 
 12/10/2027
 Today, I completed and tested the Flight Crew menu for my HEMS Post-Flight Issue Tracking System. Users can now
 record flight missions, report post-flight issues, search for missions by flight number, and display recorded issues.
 
 I implemented do-while loops to improve navigation between menus and added pauses that allow users to review information
-before continuing. I also created a test data method to automatically populate sample missions and issues when the
+before continuing. I also created a data data method to automatically populate sample missions and issues when the
 program starts.
