@@ -97,5 +97,14 @@ public class HEMSTracker {
 
     }//End displayOpenIssues()
 
+    public PostFlightIssue findIssueByID(String issueID) {
+        for (int i = 0; i < issues.size(); i++) {
+            if (issues.get(i).getIssueID().equalsIgnoreCase(issueID)) {
+                return issues.get(i);
+            }
+        }
+        return null;
+    }//End findIssueByID
+
 
 }

@@ -170,7 +170,7 @@ public class ProgramDriver {
             System.out.println("2. Search Flight Missions");
             System.out.println("3. Display All Post-Flight Issues");
             System.out.println("4. Display Open Issues");
-            System.out.println("5. Admin Opt 5");
+            System.out.println("5. Manage Post-Flight Issue");
             System.out.println("6. Admin Opt 6");
             System.out.println("7. Return to Main Menu");
             System.out.println("================================");
@@ -207,6 +207,12 @@ public class ProgramDriver {
                 //4 Display Open Issues
                 tracker.displayOpenIssues();
                 input.nextLine();
+                System.out.println("Press Enter to continue...");
+                input.nextLine();
+            }
+            else if (choice == 5) {
+                //5 Manage Post Flight
+                managePostFlightIssue();
                 System.out.println("Press Enter to continue...");
                 input.nextLine();
             }
@@ -328,6 +334,23 @@ public class ProgramDriver {
             System.out.println("Record not found.");
         }
     }//end searchFlightMission
+
+    public static void managePostFlightIssue() {
+        System.out.println("Manage Post-Flight Issue");
+        input.nextLine();
+
+        System.out.print("Enter Issue ID: ");
+        String issueID = input.nextLine();
+
+        PostFlightIssue issue = tracker.findIssueByID(issueID);
+
+        if (issue != null) {
+            System.out.println("Issue found.");
+            System.out.println(issue.getIssueDetails());
+        } else {
+            System.out.println("Issue not found.");
+        }
+    }//End managePostFlightIssue
 
 
 
