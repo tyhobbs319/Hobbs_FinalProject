@@ -345,6 +345,7 @@ public class ProgramDriver {
 
         PostFlightIssue issue = tracker.findIssueByID(issueID);
 
+        //Issue Menu
         if (issue != null) {
             System.out.println("Issue found.");
             System.out.println(issue.getIssueDetails());
@@ -356,6 +357,7 @@ public class ProgramDriver {
             System.out.print("Enter your choice: ");
             int statusChoice = input.nextInt();
 
+        //Update Satus
         while (statusChoice < 1 || statusChoice > 3) {
             System.out.println("Invalid selection. Please try again.");
             System.out.print("Enter your choice: ");
@@ -372,6 +374,18 @@ public class ProgramDriver {
             input.nextLine();
             System.out.println("Status for " + issueID + " Updated to "
                     + issue.getStatus() + " Successfully!");
+
+            //Note Update for issue
+            System.out.println("Notes for " +  issueID);
+            System.out.println("Current Follow-Up Notes: " + issue.getFollowUpNotes());
+            System.out.println("Enter Note: ");
+            String followUpNotes = input.nextLine();
+
+            //Update Note
+            issue.setFollowUpNotes(followUpNotes);
+
+            System.out.println("Follow-Up Notes for " + issueID + " Updated Successfully!");
+
         } else {
             System.out.println("Issue not found.");
         }
