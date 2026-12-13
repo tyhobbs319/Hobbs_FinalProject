@@ -68,6 +68,82 @@ public class FileManager {
             System.out.println("Error saving issues.");
         }
     }//end saveIssues
+public static void loadMissions(HEMSTracker tracker) {
+        File file = new File("missions.txt");
 
+        if (!file.exists()) {
+            System.out.println("Error, cannot find file.");
+            return;
+        }
+        try {
+            Scanner reader = new Scanner(file);
 
+            while (reader.hasNextLine()) {
+                String missionID = reader.nextLine();
+                String date = reader.nextLine();
+                String missionType = reader.nextLine();
+                String aircraft = reader.nextLine();
+                String crew1 = reader.nextLine();
+                String crew2 = reader.nextLine();
+                String pilot = reader.nextLine();
+                String origin = reader.nextLine();
+                String destination = reader.nextLine();
+
+                FlightMission mission = new FlightMission(
+                        missionID,
+                        date,
+                        missionType,
+                        aircraft,
+                        crew1,
+                        crew2,
+                        pilot,
+                        origin,
+                        destination
+                );
+                tracker.addMission(mission);
+            }
+            reader.close();
+            System.out.println("Flight missions loaded successfully.");
+        }
+        catch (IOException e) {
+            System.out.println("Error loading file.");
+        }
+} // end loadMissions()
+
+    public static void loadIssues(HEMSTracker tracker){
+        File file = new File("issues.txt");
+        if (!file.exists()) {
+            System.out.println("Error, cannot find file.");
+            return;
+        }
+        try {
+            Scanner reader = new Scanner(file);
+            while (reader.hasNextLine()) {
+                String issueID = reader.nextLine();
+                String missionID = reader.nextLine();
+                String category = reader.nextLine();
+                String description = reader.nextLine();
+                String priority = reader.nextLine();
+                String status = reader.nextLine();
+                String assignedTo = reader.nextLine();
+                String followUpNotes = reader.nextLine();
+
+                PostFlightIssue issue = new PostFlightIssue(
+                        issueID,
+                        missionID,
+                        category,
+                        description,
+                        priority,
+                        status,
+                        assignedTo,
+                        followUpNotes
+                );
+                tracker.addIssue(issue);
+            }
+            reader.close();
+            System.out.println("Flight issues loaded successfully.");
+        }catch (IOException e) {
+            System.out.println("Error loading file.");
+        }
+    }// End loadIssues
 }//End FileManager class

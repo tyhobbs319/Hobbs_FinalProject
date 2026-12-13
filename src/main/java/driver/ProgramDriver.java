@@ -23,8 +23,11 @@ public class ProgramDriver {
     private static HEMSTracker tracker = new HEMSTracker();
 
     public static void main(String[] args) {
+        //Load Saved Data
+        FileManager.loadMissions(tracker);
+        FileManager.loadIssues(tracker);
         //Load Test Data
-        Data.testData(tracker);
+        //Data.testData(tracker);
         // Start Program
         int role;
         //System.out.println(role);
@@ -190,7 +193,7 @@ public class ProgramDriver {
 
             //1 Display All Flighs
             if (choice == 1) {
-                tracker.displayAllIssues();
+                tracker.displayAllMissions();
 
                 input.nextLine();
                 System.out.println("Press Enter to Continue");
@@ -280,6 +283,9 @@ public class ProgramDriver {
 
         tracker.addMission(mission);
 
+        //Add Mission to .txt file
+        FileManager.saveMissions(tracker);
+
         System.out.println("Flight Mission record successful.");
 
     }//End recordFlightMission
@@ -287,13 +293,29 @@ public class ProgramDriver {
     public static void reportPostFlightIssue(){
         System.out.println("Enter Flight Issue");
 
+
         input.nextLine();
 
         System.out.print("Enter Issue ID: ");
         String issueID = input.nextLine();
 
+        //Prevent Duplicate Entry
+        while (issueID.trim().isEmpty() ||
+                tracker.findIssueByID(issueID) != null) {
+            System.out.println("Issue ID cannot be blank or already exist.");
+            System.out.print("Enter a different Issue ID: ");
+            issueID = input.nextLine();
+        }
+
         System.out.print("Enter Associated Flight Number: ");
         String missionID = input.nextLine();
+        //Only can associate with a actual flight number
+        while (missionID.trim().isEmpty() ||
+                tracker.findMissionByID(missionID) != null) {
+            System.out.println("Flight Number cannot be blank or already exist.");
+            System.out.print("Enter a valid Flight Number: ");
+            missionID = input.nextLine();
+        }
 
         System.out.print("Enter Issue Category: ");
         String category = input.nextLine();
@@ -322,6 +344,8 @@ public class ProgramDriver {
         );
 
         tracker.addIssue(issue);
+        //added to .txt file
+        FileManager.saveIssues(tracker);
 
         System.out.println("Post-flight issue successful");
 
@@ -394,6 +418,8 @@ public class ProgramDriver {
             issue.setFollowUpNotes(followUpNotes);
 
             System.out.println("Follow-Up Notes for " + issueID + " Updated Successfully!");
+            //Save to .txt file
+            FileManager.saveIssues(tracker);
 
         } else {
             System.out.println("Issue not found.");

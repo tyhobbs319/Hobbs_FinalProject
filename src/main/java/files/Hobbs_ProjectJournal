@@ -31,3 +31,7 @@ record flight missions, report post-flight issues, search for missions by flight
 I implemented do-while loops to improve navigation between menus and added pauses that allow users to review information
 before continuing. I also created a data data method to automatically populate sample missions and issues when the
 program starts.
+
+12/13/2027
+Added the ability to save missions and issues to .txt files.  Also now can load saved missions and issues from .txt files.
+This simulates saving to a DB and allows for state to be saved.
