@@ -171,7 +171,7 @@ public class ProgramDriver {
             System.out.println("3. Display All Post-Flight Issues");
             System.out.println("4. Display Open Issues");
             System.out.println("5. Manage Post-Flight Issue");
-            System.out.println("6. Admin Opt 6");
+            System.out.println("6. Display Operational Summary");
             System.out.println("7. Return to Main Menu");
             System.out.println("================================");
             System.out.print("Enter your choice: ");
@@ -214,6 +214,12 @@ public class ProgramDriver {
             else if (choice == 5) {
                 //5 Manage Post Flight
                 managePostFlightIssue();
+                System.out.println("Press Enter to continue...");
+                input.nextLine();
+            }
+            else if (choice == 6) {
+                displaySummary();
+                input.nextLine();
                 System.out.println("Press Enter to continue...");
                 input.nextLine();
             }
@@ -390,6 +396,18 @@ public class ProgramDriver {
             System.out.println("Issue not found.");
         }
     }//End managePostFlightIssue
+
+    public static void displaySummary(){
+        System.out.println("Stats");
+        System.out.println("Total Flight Missions: " + tracker.getTotalMissions());
+        System.out.println("Total Post-Flight Issues: " + tracker.getTotalIssues());
+
+        System.out.println(" ");
+        System.out.println("Count by Issues");
+        System.out.println("Open Issues: " + tracker.countIssuesByStatus("Open"));
+        System.out.println("In Progress: " + tracker.countIssuesByStatus("In Progress"));
+        System.out.println("Resolved Issues: " + tracker.countIssuesByStatus("Resolved"));
+    }// end displaySummary
 
 
 

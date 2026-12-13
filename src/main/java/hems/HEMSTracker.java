@@ -30,6 +30,16 @@ public class HEMSTracker {
         issues = new ArrayList<>();
     }
 
+    //Get Individual Missions
+    public FlightMission getMission(int index) {
+        return missions.get(index);
+    }//End getMission()
+
+    //Get Individual Issues
+    public PostFlightIssue getIssue(int index) {
+        return issues.get(index);
+    }//End getIssue()
+
     // Adds a flight mission to the missions ArrayList
     public void addMission(FlightMission mission) {
         missions.add(mission);
@@ -105,6 +115,24 @@ public class HEMSTracker {
         }
         return null;
     }//End findIssueByID
+
+    public int getTotalMissions() {
+        return missions.size();
+    } //end getMissionTotal
+
+    public int getTotalIssues() {
+        return issues.size();
+    } //end getTotalIssues
+
+    public int countIssuesByStatus (String status) {
+        int count = 0;
+        for (int i = 0; i < issues.size(); i++) {
+            if (issues.get(i).getStatus().equalsIgnoreCase(status)) {
+                count++;
+            }
+        }
+        return count;
+    } // end countIssuesByStatus
 
 
 }
