@@ -8,6 +8,7 @@
 
 package driver;
 
+import data.FileManager;
 import hems.FlightMission;
 import hems.PostFlightIssue;
 import hems.HEMSTracker;
@@ -39,10 +40,12 @@ public class ProgramDriver {
             displayFlightCrewMenu();
         } else if (role == 2) {
             System.out.println("You are Admin");
-            //To Do: Create method for Admin Display with PW Protection
             displayAdminMenu();
         }
     }while (role != 3);
+        //This wil save the mission and issue to the .txt file
+        FileManager.saveMissions(tracker);
+        FileManager.saveIssues(tracker);
         displayExitMenu();
         input.close();
     }
@@ -408,8 +411,6 @@ public class ProgramDriver {
         System.out.println("In Progress: " + tracker.countIssuesByStatus("In Progress"));
         System.out.println("Resolved Issues: " + tracker.countIssuesByStatus("Resolved"));
     }// end displaySummary
-
-
 
 
 
