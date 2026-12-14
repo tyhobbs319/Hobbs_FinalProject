@@ -7,7 +7,6 @@
  * issue details including the issue ID, associated mission ID,
  * category, description, priority, status, assigned person,
  * and follow-up notes.
- *
  */
 
 package hems;

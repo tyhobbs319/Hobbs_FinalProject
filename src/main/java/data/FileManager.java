@@ -47,7 +47,7 @@ public class FileManager {
         try {
             PrintWriter writer = new PrintWriter("issues.txt");
             for (int i = 0; i < tracker.getTotalIssues(); i++) {
-            PostFlightIssue issue = tracker.getIssue(i);
+                PostFlightIssue issue = tracker.getIssue(i);
 
                 writer.println(issue.getIssueID());
                 writer.println(issue.getMissionID());
@@ -61,14 +61,15 @@ public class FileManager {
             writer.close();
             if (writer.checkError()) {
                 System.out.println("Error saving issues.");
-            }else {
+            } else {
                 System.out.println("Issues saved successfully.");
             }
-        }catch (IOException e) {
+        } catch (IOException e) {
             System.out.println("Error saving issues.");
         }
     }//end saveIssues
-public static void loadMissions(HEMSTracker tracker) {
+
+    public static void loadMissions(HEMSTracker tracker) {
         File file = new File("missions.txt");
 
         if (!file.exists()) {
@@ -104,13 +105,12 @@ public static void loadMissions(HEMSTracker tracker) {
             }
             reader.close();
             System.out.println("Flight missions loaded successfully.");
-        }
-        catch (IOException e) {
+        } catch (IOException e) {
             System.out.println("Error loading file.");
         }
-} // end loadMissions()
+    } // end loadMissions()
 
-    public static void loadIssues(HEMSTracker tracker){
+    public static void loadIssues(HEMSTracker tracker) {
         File file = new File("issues.txt");
         if (!file.exists()) {
             System.out.println("Error, cannot find file.");
@@ -142,7 +142,7 @@ public static void loadMissions(HEMSTracker tracker) {
             }
             reader.close();
             System.out.println("Flight issues loaded successfully.");
-        }catch (IOException e) {
+        } catch (IOException e) {
             System.out.println("Error loading file.");
         }
     }// End loadIssues

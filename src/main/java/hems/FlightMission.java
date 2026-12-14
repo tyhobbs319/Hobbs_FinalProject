@@ -6,7 +6,6 @@
  * (HEMS) flight mission. Stores mission details including the
  * mission ID, date, mission type, aircraft, crew members, pilot,
  * origin, and destination.
- *
  */
 package hems;
 
@@ -44,27 +43,35 @@ public class FlightMission {
     public String getMissionID() {
         return missionID;
     }
+
     public String getDate() {
         return date;
     }
+
     public String getMissionType() {
         return missionType;
     }
+
     public String getAircraft() {
         return aircraft;
     }
+
     public String getCrew1() {
         return crew1;
     }
-    public String getCrew2(){
+
+    public String getCrew2() {
         return crew2;
     }
+
     public String getPilot() {
         return pilot;
     }
+
     public String getOrigin() {
         return origin;
     }
+
     public String getDestination() {
         return destination;
     }

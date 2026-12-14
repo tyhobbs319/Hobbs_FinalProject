@@ -17,6 +17,7 @@ class HEMSTrackerTest {
     void testEmptyTracker() {
         assertEquals(0, tracker.getTotalMissions());
     }
+
     @Test
     public void testAddMission() {
 
@@ -57,6 +58,7 @@ class HEMSTrackerTest {
         tracker.addMission(mission);
         assertEquals(mission, tracker.getMission(0));
     }
+
     @Test
     void testFindMissionByIDEmptyTracker() {
 
@@ -86,5 +88,25 @@ class HEMSTrackerTest {
         assertEquals(mission, tracker.findMissionByID("TEST-001"));
 
 
+    }
 
-    }}
+    @Test
+    void testFindIssueByIDExistingIssue() {
+
+        PostFlightIssue issue = new PostFlightIssue(
+                "ISS-001",
+                "TEST-001",
+                "Equipment",
+                "Monitor malfunction",
+                "High",
+                "Open",
+                "Maintenance",
+                ""
+        );
+
+        tracker.addIssue(issue);
+
+        assertEquals(issue, tracker.findIssueByID("ISS-001"));
+
+    }
+}
