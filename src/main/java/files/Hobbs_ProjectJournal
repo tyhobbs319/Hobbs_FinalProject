@@ -35,3 +35,15 @@ program starts.
 12/13/2027
 Added the ability to save missions and issues to .txt files.  Also now can load saved missions and issues from .txt files.
 This simulates saving to a DB and allows for state to be saved.
+
+Validation was completed
+
+I created JUnit tests to verify mission and issue tracking functionality. I also reviewed my code for code smells,
+cleaned up formatting, and added the required course comments.
+
+
+Claude Link: https://claude.ai/share/9e35ea6b-9c77-4b3c-bbd5-71c133b65a3b
+
+
+
+

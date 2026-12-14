@@ -105,16 +105,18 @@ public class PostFlightIssue {
 
     // Returns formatted post-flight issue information
     public String getIssueDetails() {
-        return "========== POST-FLIGHT ISSUE ==========\n" +
-                "Issue ID: " + issueID + "\n" +
-                "Mission ID: " + missionID + "\n" +
-                "Category: " + category + "\n" +
-                "Description: " + description + "\n" +
-                "Priority: " + priority + "\n" +
-                "Status: " + status + "\n" +
-                "Assigned To: " + assignedTo + "\n" +
-                "Follow-Up Notes: " + followUpNotes + "\n" +
-                "=======================================";
+        return "╔════════════════════════════════════════╗\n" +
+                "          🛠️ POST-FLIGHT ISSUE RECORD\n" +
+                "╚════════════════════════════════════════╝\n" +
+                "🆔 Issue ID: " + issueID + "\n" +
+                "🔢 Mission ID: " + missionID + "\n" +
+                "🏷️ Category: " + category + "\n" +
+                "📝 Description: " + description + "\n" +
+                "🚦 Priority: " + priority + "\n" +
+                "📌 Status: " + status + "\n" +
+                "👤 Assigned To: " + assignedTo + "\n" +
+                "📓 Follow-Up Notes: " + followUpNotes + "\n" +
+                "══════════════════════════════════════════";
     }
 
 

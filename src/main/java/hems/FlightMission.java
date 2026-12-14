@@ -114,17 +114,19 @@ public class FlightMission {
 
     // Returns formatted flight mission information
     public String getMissionInfo() {
-        return "========== FLIGHT MISSION ==========\n" +
-                "Mission ID: " + missionID + "\n" +
-                "Date: " + date + "\n" +
-                "Mission Type: " + missionType + "\n" +
-                "Aircraft: " + aircraft + "\n" +
-                "Crew Member 1: " + crew1 + "\n" +
-                "Crew Member 2: " + crew2 + "\n" +
-                "Pilot: " + pilot + "\n" +
-                "Origin: " + origin + "\n" +
-                "Destination: " + destination + "\n" +
-                "====================================";
+        return "╔════════════════════════════════════════╗\n" +
+                "           🚁 FLIGHT MISSION RECORD\n" +
+                "╚════════════════════════════════════════╝\n" +
+                "🔢 Mission ID: " + missionID + "\n" +
+                "📅 Date: " + date + "\n" +
+                "🚑 Mission Type: " + missionType + "\n" +
+                "🚁 Aircraft: " + aircraft + "\n" +
+                "🧑‍⚕️ Crew Member 1: " + crew1 + "\n" +
+                "🧑‍⚕️ Crew Member 2: " + crew2 + "\n" +
+                "👨‍✈️ Pilot: " + pilot + "\n" +
+                "📍 Origin: " + origin + "\n" +
+                "🏥 Destination: " + destination + "\n" +
+                "══════════════════════════════════════════";
     }
 
 

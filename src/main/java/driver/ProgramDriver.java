@@ -1,9 +1,23 @@
 /*
- * Author: Ty Hobbs
- * Course: Java I
- * Assignment: Final Project
- * Project: HEMS Post-Flight Issue Tracking System
- * File: ProgramDriver.java
+ * Ty Hobbs - tjhobbs1
+ * CIS171 Online
+ * Date: 12/13/2026
+ * Operating System: macOS
+ * IDE: IntelliJ IDEA
+ * Program Description(short):
+ * HEMS Post-Flight Issue Tracking System designed to record
+ * completed flight missions, report and manage operational
+ * issues, display summary statistics, and save and retrieve
+ * mission and issue records using text files.
+ *
+ * Academic Honesty: I attest that this is my original work.
+ * I have not used unauthorized source code, either modified
+ * or unmodified.
+ *
+ * Documentation of Resources Used:
+ * - CIS171 course materials, lectures, and coding examples
+ * - Stack Overflow
+ * - Claude for assistance with JUNIT Creation
  */
 
 package driver;
@@ -34,14 +48,14 @@ public class ProgramDriver {
             role = displayMenu();
 
             while (role < 1 || role > 3) {
-                System.out.println("Invalid selection. Please try again.");
+                System.out.println("❌ That isn't an option. Please enter 1, 2, or 3");
                 role = displayMenu();
             }
             if (role == 1) {
-                System.out.println("You are Flight Crew");
+                System.out.println("\uD83D\uDE81 Logged in as: Flight Crew");
                 displayFlightCrewMenu();
             } else if (role == 2) {
-                System.out.println("You are Admin");
+                System.out.println("\uD83D\uDEE0\uFE0F Logged in as: Admin");
                 displayAdminMenu();
             }
         } while (role != 3);
@@ -53,16 +67,20 @@ public class ProgramDriver {
     }
 
     private static void displayExitMenu() {
-        System.out.println("Thank you for using Flight Tracker");
+        System.out.println("\uD83D\uDC4B Thanks for using the HEMS Tracker. Stay safe out there!");
     }
 
     public static int displayMenu() {
-        System.out.println("========== HEMS TRACKING SYSTEM ==========");
-        System.out.println("Please choose one of the following options:");
-        System.out.println("1. Flight Crew");
-        System.out.println("2. Admin");
-        System.out.println("3. Exit");
-        System.out.print("Enter your choice: ");
+        System.out.println("╔════════════════════════════════════════╗");
+        System.out.println("║      🚁  HEMS FLIGHT ISSUE TRACKER      ║");
+        System.out.println("╚════════════════════════════════════════╝");
+        System.out.println("Who is using the system today?");
+        System.out.println();
+        System.out.println("  1️⃣  👩‍✈️ Flight Crew");
+        System.out.println("  2️⃣  🛠️ Admin");
+        System.out.println("  3️⃣  🚪 Exit");
+        System.out.println();
+        System.out.print("👉 Enter your choice (1-3): ");
         //Scanner input = new Scanner(System.in);
         int choice;
         choice = input.nextInt();
@@ -72,21 +90,25 @@ public class ProgramDriver {
     public static void displayFlightCrewMenu() {
         int choice;
         do {
-            System.out.println("FLIGHT CREW MENU");
-            System.out.println("Please choose one of the following options:");
-            System.out.println("1. Record Completed Flight Mission");
-            System.out.println("2. Report Post-Flight Issue");
-            System.out.println("3. Search Flight Missions");
-            System.out.println("4. View Post-Flight Issues");
-            System.out.println("5. Return to Main Menu");
-            System.out.println("======================================");
-            System.out.print("Enter your choice: ");
+            System.out.println();
+            System.out.println("╔════════════════════════════════════════╗");
+            System.out.println("║        🚁  FLIGHT CREW MENU  🚁         ║");
+            System.out.println("╚════════════════════════════════════════╝");
+            System.out.println("What would you like to do?");
+            System.out.println();
+            System.out.println("  📝 1. Record Completed Flight Mission");
+            System.out.println("  🛠️ 2. Report Post-Flight Issue");
+            System.out.println("  🔍 3. Search Flight Missions");
+            System.out.println("  📋 4. View Post-Flight Issues");
+            System.out.println("  ↩️ 5. Return to Main Menu");
+            System.out.println();
+            System.out.print("👉 Enter your choice (1-5): ");
 
             choice = input.nextInt();
 
             // Validate user selection
             while (choice < 1 || choice > 5) {
-                System.out.println("Invalid selection. Please try again.");
+                System.out.println("❌ That isn't an option. Please enter a number from 1 to 5.");
                 System.out.print("Enter your choice: ");
                 choice = input.nextInt();
             }
@@ -120,30 +142,36 @@ public class ProgramDriver {
     }//End displayFlightCrewMenu()
 
     public static void displayAdminMenu() {
-        System.out.println("========== ADMIN LOGIN ==========");
+        System.out.println("╔════════════════════════════════════════╗");
+        System.out.println("║          🔐  ADMIN LOGIN  🔐            ║");
+        System.out.println("╚════════════════════════════════════════╝");
 
-        System.out.print("Enter username: ");
+        System.out.print("\uD83D\uDC64 Enter username: ");
         String userName = input.next();
 
-        System.out.print("Enter password: ");
+        System.out.print("\uD83D\uDD11 Enter password: ");
         String password = input.next();
 
         //I know this poor practice but limited due to no database.
         if (userName.equals("admin") && password.equals("admin")) {
-            System.out.println("Login successful.");
+            System.out.println("✅ Login successful. Welcome, Admin!");
             int choice;
             do {
-                System.out.println("ADMIN MENU ");
-                System.out.println("Please choose one of the following options:");
-                System.out.println("1. Display All Flight Missions");
-                System.out.println("2. Search Flight Missions");
-                System.out.println("3. Display All Post-Flight Issues");
-                System.out.println("4. Display Open Issues");
-                System.out.println("5. Manage Post-Flight Issue");
-                System.out.println("6. Display Operational Summary");
-                System.out.println("7. Return to Main Menu");
-                System.out.println("================================");
-                System.out.print("Enter your choice: ");
+                System.out.println();
+                System.out.println("╔════════════════════════════════════════╗");
+                System.out.println("║          🛠️  ADMIN MENU  🛠️            ║");
+                System.out.println("╚════════════════════════════════════════╝");
+                System.out.println("What would you like to do?");
+                System.out.println();
+                System.out.println("  ✈️ 1. Display All Flight Missions");
+                System.out.println("  🔍 2. Search Flight Missions");
+                System.out.println("  📋 3. Display All Post-Flight Issues");
+                System.out.println("  ⚠️ 4. Display Open Issues");
+                System.out.println("  🔧 5. Manage Post-Flight Issue");
+                System.out.println("  📊 6. Display Operational Summary");
+                System.out.println("  ↩️ 7. Return to Main Menu");
+                System.out.println();
+                System.out.print("👉 Enter your choice (1-7): ");
 
                 choice = input.nextInt();
 
@@ -191,41 +219,44 @@ public class ProgramDriver {
                 }
             } while (choice != 7);
         } else {
-            System.out.println("Invalid username or password.");
-            System.out.println("Access denied.");
+            System.out.println("❌ Invalid username or password.");
+            System.out.println("\uD83D\uDEAB Access denied. Returning to the main menu.");
         }
     }//End displayAdminMenu()
 
     public static void recordFlightMission() {
-        System.out.println("Enter Flight Info");
+        System.out.println();
+        System.out.println("╔════════════════════════════════════════╗");
+        System.out.println("║     📝  RECORD COMPLETED MISSION  📝    ║");
+        System.out.println("╚════════════════════════════════════════╝");
 
         input.nextLine();
 
-        System.out.print("Flight Number: ");
+        System.out.print("\uD83D\uDD22 Flight Number: ");
         String missionID = input.nextLine();
 
-        System.out.print("Enter Mission Date (MM/DD/YYYY): ");
+        System.out.print("\uD83D\uDCC5 Mission Date (MM/DD/YYYY): ");
         String date = input.nextLine();
 
-        System.out.print("Enter Mission Type (Scene or Transfer): ");
+        System.out.print("\uD83D\uDE91 Mission Type (Scene or Transfer): ");
         String missionType = input.nextLine();
 
-        System.out.print("Enter Aircraft: ");
+        System.out.print("\uD83D\uDE81 Aircraft: ");
         String aircraft = input.nextLine();
 
-        System.out.print("Enter First Crew Member: ");
+        System.out.print("\uD83E\uDDD1\u200D⚕\uFE0F First Crew Member: ");
         String crew1 = input.nextLine();
 
-        System.out.print("Enter Second Crew Member: ");
+        System.out.print("\uD83E\uDDD1\u200D⚕\uFE0F Second Crew Member: ");
         String crew2 = input.nextLine();
 
-        System.out.print("Enter Pilot: ");
+        System.out.print("\uD83D\uDC68\u200D✈\uFE0F Pilot: ");
         String pilot = input.nextLine();
 
-        System.out.print("Enter Mission Origin: ");
+        System.out.print("\uD83D\uDCCD Origin: ");
         String origin = input.nextLine();
 
-        System.out.print("Enter Mission Destination: ");
+        System.out.print("\uD83C\uDFE5 Destination: ");
         String destination = input.nextLine();
 
         // Create the flight mission
@@ -236,7 +267,7 @@ public class ProgramDriver {
         //Add Mission to .txt file
         FileManager.saveMissions(tracker);
 
-        System.out.println("Flight Mission record successful.");
+        System.out.println("✅ Flight Mission recorded and saved successfully.");
 
     }//End recordFlightMission
 
@@ -246,32 +277,32 @@ public class ProgramDriver {
 
         input.nextLine();
 
-        System.out.print("Enter Issue ID: ");
+        System.out.print("\uD83C\uDD94 Issue ID: ");
         String issueID = input.nextLine();
 
         //Prevent Duplicate Entry
         while (issueID.trim().isEmpty() || tracker.findIssueByID(issueID) != null) {
             System.out.println("Issue ID cannot be blank or already exist.");
-            System.out.print("Enter a different Issue ID: ");
+            System.out.print("\uD83D\uDD01 Enter a different Issue ID: ");
             issueID = input.nextLine();
         }
 
-        System.out.print("Enter Associated Flight Number: ");
+        System.out.print("\uD83D\uDD22 Associated Flight Number: ");
         String missionID = input.nextLine();
         //Only can associate with a actual flight number
         while (missionID.trim().isEmpty() || tracker.findMissionByID(missionID) != null) {
             System.out.println("Flight Number cannot be blank or already exist.");
-            System.out.print("Enter a valid Flight Number: ");
+            System.out.print("\uD83D\uDD01 Enter a valid Flight Number: ");
             missionID = input.nextLine();
         }
 
-        System.out.print("Enter Issue Category: ");
+        System.out.print("\uD83C\uDFF7\uFE0F Issue Category: ");
         String category = input.nextLine();
 
-        System.out.print("Enter Issue Description: ");
+        System.out.print("\uD83D\uDCDD Issue Description: ");
         String description = input.nextLine();
 
-        System.out.print("Enter Priority: ");
+        System.out.print("\uD83D\uDEA6 Priority: ");
         String priority = input.nextLine();
 
         //Defaulted for New Issue Can be updated by Admin
@@ -286,19 +317,24 @@ public class ProgramDriver {
         //added to .txt file
         FileManager.saveIssues(tracker);
 
-        System.out.println("Post-flight issue successful");
+        System.out.println("✅ Post-flight issue reported and saved successfully.");
 
     }//End reportPostFlightIssue
 
     public static void searchFlightMission() {
-        System.out.println("Search Flight Mission");
+        System.out.println("╔════════════════════════════════════════╗");
+        System.out.println("║     🔍  SEARCH FLIGHT MISSIONS  🔍      ║");
+        System.out.println("╚════════════════════════════════════════╝");
 
         input.nextLine();
-        System.out.print("Enter Flight Number: ");
+        System.out.println();
+
+        System.out.print("🔢 Enter Flight Number: ");
         String missionID = input.nextLine();
 
         //Search
         FlightMission mission = tracker.findMissionByID(missionID);
+
 
         if (mission != null) {
             System.out.println("Flight Mission record successful.");
@@ -309,24 +345,26 @@ public class ProgramDriver {
     }//end searchFlightMission
 
     public static void managePostFlightIssue() {
-        System.out.println("Manage Post-Flight Issue");
+        System.out.println();
+        System.out.println("╔════════════════════════════════════════╗");
+        System.out.println("║    🔧  MANAGE POST-FLIGHT ISSUE  🔧     ║");
+        System.out.println("╚════════════════════════════════════════╝");
         input.nextLine();
 
-        System.out.print("Enter Issue ID: ");
+        System.out.print("🆔 Enter Issue ID: ");
         String issueID = input.nextLine();
 
         PostFlightIssue issue = tracker.findIssueByID(issueID);
 
         //Issue Menu
         if (issue != null) {
-            System.out.println("Issue found.");
+            System.out.println("✅ Issue found:");
             System.out.println(issue.getIssueDetails());
-            System.out.println("Status Update Menu");
-            System.out.println("Select New Issue Status:");
-            System.out.println("1. Open");
-            System.out.println("2. In Progress");
-            System.out.println("3. Resolved");
-            System.out.print("Enter your choice: ");
+            System.out.println("Select the new status:");
+            System.out.println("  🔴 1. Open");
+            System.out.println("  🟡 2. In Progress");
+            System.out.println("  🟢 3. Resolved");
+            System.out.print("👉 Enter your choice (1-3): ");;
             int statusChoice = input.nextInt();
 
             //Update Satus
@@ -365,15 +403,18 @@ public class ProgramDriver {
     }//End managePostFlightIssue
 
     public static void displaySummary() {
-        System.out.println("Stats");
-        System.out.println("Total Flight Missions: " + tracker.getTotalMissions());
-        System.out.println("Total Post-Flight Issues: " + tracker.getTotalIssues());
+        System.out.println();
+        System.out.println("╔════════════════════════════════════════╗");
+        System.out.println("║     📊  OPERATIONAL SUMMARY  📊         ║");
+        System.out.println("╚════════════════════════════════════════╝");
+        System.out.println("✈️ Total Flight Missions: " + tracker.getTotalMissions());
+        System.out.println("📋 Total Post-Flight Issues: " + tracker.getTotalIssues());
 
-        System.out.println(" ");
-        System.out.println("Count by Issues");
-        System.out.println("Open Issues: " + tracker.countIssuesByStatus("Open"));
-        System.out.println("In Progress: " + tracker.countIssuesByStatus("In Progress"));
-        System.out.println("Resolved Issues: " + tracker.countIssuesByStatus("Resolved"));
+        System.out.println();
+        System.out.println("🔎 ISSUES BY STATUS");
+        System.out.println("  🔴 Open: " + tracker.countIssuesByStatus("Open"));
+        System.out.println("  🟡 In Progress: " + tracker.countIssuesByStatus("In Progress"));
+        System.out.println("  🟢 Resolved: " + tracker.countIssuesByStatus("Resolved"));
     }// end displaySummary
 
 

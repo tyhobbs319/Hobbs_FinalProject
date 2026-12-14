@@ -11,6 +11,6 @@ HEMS-001
 Weather
 It was raining.
 High
-Open
+Resolved
 Weather
-Awaiting management review
+This complete
