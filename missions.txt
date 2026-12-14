@@ -1,0 +1,27 @@
+HEMS-001
+11/27/2026
+Scene
+Air 1
+Jane Smith, RN
+John Doe, Paramedic
+Alex Johnson
+Highway Accident Scene
+Mercy Medical Center
+HEMS-002
+12/01/2026
+Interfacility
+Air 2
+Nurse Ratchet, RN
+Johnny Roy, Paramedic
+Alex Johnson
+Ottumwa Hospital
+Univeristy of Iowa
+AC123
+04/01/2026
+Scene
+911ED
+Joe Paramedic
+Nancy Nurse
+Paul Pilot
+DSM Mercy
+UIHC

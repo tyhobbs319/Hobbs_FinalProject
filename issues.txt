@@ -1,0 +1,16 @@
+ISS-001
+HEMS-001
+Equipment
+It wouldnt start
+High
+Open
+Maintenance
+Awaiting inspection
+ISS-002
+HEMS-001
+Weather
+It was raining.
+High
+Open
+Weather
+Awaiting management review
